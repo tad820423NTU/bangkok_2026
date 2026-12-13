@@ -172,3 +172,8 @@ body.mail-sheet-open{overflow:hidden}
   .mobile-nav a{font-size:8px}
   .overview-event{grid-template-columns:49px minmax(0,1fr) auto;column-gap:7px}
 }
+
+/* Paid but awaiting the spa’s final reservation confirmation. */
+.key-dot.paid{background:#567db5}
+.state-paid{background:#e5eef9;color:#2f588c}
+.overview-event-status.overview-paid{color:#456a9b}
