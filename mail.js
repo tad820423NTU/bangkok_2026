@@ -23,7 +23,8 @@
     "1a130c15c1ac6cfd": { title:"Health Land Sathorn · 按摩確認信", query:'"Health Land" "Booking Confirmation" after:2026/10/01'},
     "1a18229e9797e6a2": { title:"建興海鮮 · 訂位確認信", query:'"Somboon Seafood Surawong" after:2026/10/01'},
     "1a0f5b6fb9b552f0": { title:"White Party · 電子票券信", query:'"WHITE PARTY BANGKOK" "E-Ticket" after:2026/09/01'},
-    "1a13ad7c557853e1": { title:"Côte · 餐廳確認信", query:'"Côte by Mauro Colagreco" after:2026/10/01'}
+    "1a13ad7c557853e1": { title:"Côte · 餐廳確認信", query:'"Côte by Mauro Colagreco" after:2026/10/01'},
+    "1a26ff5a0b8b2fd5": { title:"Makkha Heritage Asoke · 預約詢問信（尚未確認）", query:'"Makkha Health & Spa Bangkok" "Heritage Asoke" after:2026/12/01'}
   });
   const ua = navigator.userAgent || "";
   const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
