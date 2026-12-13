@@ -1,4 +1,4 @@
-/* BANGKOK AFTER DARK — source of truth: latest travel workbook + confirmed Gmail bookings (Nov 2026).
+/* BANGKOK AFTER DARK — source of truth: travel workbook + latest verified Gmail messages (Dec 2026).
    Public website: never include booking PINs, confirmation codes, QR codes, payment cards, or pickup home addresses. */
 "use strict";
 
@@ -7,7 +7,7 @@ const mail = Object.freeze({
   flight:"19f3c2b374cbd6b9", hotel:"1a1832a4ae06e204", airport:"1a1833a9b70fd8e4",
   lennons:"1a130aaaca99f010", massage:"1a130c15c1ac6cfd",
   seafood:"1a18229e9797e6a2", whiteparty:"1a0f5b6fb9b552f0",
-  cote:"1a13ad7c557853e1", makkha:"1a26ff5a0b8b2fd5", beefjan1:"1a25127c073c623d"
+  cote:"1a13ad7c557853e1", makkha:"1a26ffcc9e24f18f", beefjan1:"1a25127c073c623d"
 });
 
 /* Monochrome brand SVGs are immune to iOS emoji font substitution. */
@@ -27,7 +27,7 @@ function siteIconSvg(name, className="site-icon") {
 
 const mapLink = place => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
 const mailLink = key => key && mail[key] ? gmailBase + mail[key] : null;
-const stateNames = Object.freeze({ confirmed:"已確認", planned:"規劃中", flexible:"彈性安排" });
+const stateNames = Object.freeze({ confirmed:"已確認", paid:"已付款・待店家確認", planned:"規劃中", flexible:"彈性安排" });
 
 const days = [
   {
@@ -72,7 +72,7 @@ const days = [
     route:["Amara Bangkok Hotel","Makkha Health & Spa Bangkok Heritage Asoke","Amara Bangkok Hotel","Côte by Mauro Colagreco Capella Bangkok"],
     events:[
       {time:"早上",type:"早餐",title:"飯店早餐",desc:"最後一個完整的曼谷白天。",status:"planned",place:"Amara Bangkok Hotel"},
-      {time:"13:00–15:00",type:"按摩 · 待確認",title:"Makkha Health & Spa · Heritage Asoke",desc:"3 人，120 分鐘 Aroma Oil + Thai Herbal Ball Massage。Gmail 已收到預約詢問信，但店家尚未確認空位或寄出付款連結，暫不可視為訂位成功。",status:"planned",place:"Makkha Health & Spa Bangkok Heritage Asoke",mail:"makkha"},
+      {time:"13:00–15:00",type:"按摩 · 已付款",title:"Makkha Health & Spa · Heritage Asoke",desc:"3 人，120 分鐘 Aroma Oil + Thai Herbal Ball Massage。THB 8,040 已付款成功（12/13 收據）；目前尚未收到店家另寄的最終確認信。請於 12:45 前抵達，無接送；付款不可退，改期請提前 24 小時告知。",status:"paid",place:"Makkha Health & Spa Bangkok Heritage Asoke",mail:"makkha"},
       {time:"15:00–17:15",type:"交通 / 休息",title:"回 Amara 休息、洗澡、換裝",desc:"按摩結束後直接返回飯店；為 Côte 換上 Smart Casual（男士長褲、包鞋）。交通時間視當日路況調整。",status:"planned",place:"Amara Bangkok Hotel"},
       {time:"17:30 左右",type:"交通",title:"前往 Capella Bangkok",desc:"預留市區交通緩衝，目標 18:15 前到達，18:30 準時入席。",status:"planned",place:"Capella Bangkok"},
       {time:"18:30",type:"預約 Fine Dining",title:"Côte by Mauro Colagreco",desc:"Capella Bangkok，5 位，Carte Blanche 8 道式。Smart casual：男性長褲與包鞋，不可穿短褲或拖鞋。取消與更動須留意 24 小時規定。",status:"confirmed",place:"Côte by Mauro Colagreco Capella Bangkok",mail:"cote"}
@@ -99,7 +99,7 @@ const bookings = [
   {type:"DINNER",name:"建興海鮮 · Surawong",detail:"12/31 18:00・6 人",date:"31 DEC / 18:00",mail:"seafood"},
   {type:"PARTY",name:"White Party · AmaXon",detail:"12/31 NYE・記得先預登記",date:"31 DEC / NIGHT",mail:"whiteparty"},
   {type:"NIGHTLIFE · TICKET",name:"BEEF. BROTHERHOOD",detail:"01/01 夜間・5 張 Fastpass・已確認（不可退款）",date:"01 JAN / NIGHT",mail:"beefjan1"},
-  {type:"SPA · 待確認",name:"Makkha · Heritage Asoke",detail:"01/02 13:00–15:00・3 人・尚待空位確認與付款連結",date:"02 JAN / 13:00",mail:"makkha",status:"planned"},
+  {type:"SPA · 已付款",name:"Makkha · Heritage Asoke",detail:"01/02 13:00–15:00・3 人・THB 8,040 已付・待店家最終確認",date:"02 JAN / 13:00",mail:"makkha",status:"paid"},
   {type:"FINE DINING",name:"Côte · Capella Bangkok",detail:"01/02 18:30・5 人",date:"02 JAN / 18:30",mail:"cote"}
 ];
 
@@ -119,8 +119,9 @@ function entryMarkup(entry) {
 }
 function bookingMarkup(booking) {
   const isPending=booking.status==="planned";
-  const mailKind=isPending?"預約詢問信（尚未確認）":"確認信";
-  const actionLabel=isPending?"OPEN INQUIRY":"OPEN EMAIL";
+  const isPaid=booking.status==="paid";
+  const mailKind=isPaid?"付款成功收據（待店家最終確認）":isPending?"預約詢問信（尚未確認）":"確認信";
+  const actionLabel=isPaid?"VIEW RECEIPT":isPending?"OPEN INQUIRY":"OPEN EMAIL";
   return '<a class="booking-card" href="'+mailLink(booking.mail)+'" target="_blank" rel="noopener noreferrer" aria-label="在 Gmail 開啟 '+escapeHtml(booking.name)+" "+mailKind+'"><span class="booking-type">'+escapeHtml(booking.type)+'</span><h3>'+escapeHtml(booking.name)+'</h3><p class="booking-desc">'+escapeHtml(booking.detail)+'</p><div class="booking-foot"><strong>'+escapeHtml(booking.date)+'</strong><span>'+actionLabel+" "+siteIconSvg("arrow","booking-arrow-svg")+'</span></div></a>';
 }
 function getDayIndex() {
