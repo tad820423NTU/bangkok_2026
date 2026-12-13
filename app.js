@@ -7,7 +7,7 @@ const mail = Object.freeze({
   flight:"19f3c2b374cbd6b9", hotel:"1a1832a4ae06e204", airport:"1a1833a9b70fd8e4",
   lennons:"1a130aaaca99f010", massage:"1a130c15c1ac6cfd",
   seafood:"1a18229e9797e6a2", whiteparty:"1a0f5b6fb9b552f0",
-  cote:"1a13ad7c557853e1"
+  cote:"1a13ad7c557853e1", makkha:"1a26ff5a0b8b2fd5"
 });
 
 /* Monochrome brand SVGs are immune to iOS emoji font substitution. */
@@ -68,11 +68,12 @@ const days = [
   },
   {
     date:"2027-01-02",tab:"01.02",weekday:"週六",name:"DAY 04",headline:"A little luxury.",subtitle:"讓午後療癒，讓夜晚有儀式感。",symbol:"diamond",
-    route:["Amara Bangkok Hotel","Côte by Mauro Colagreco Capella Bangkok"],
+    route:["Amara Bangkok Hotel","Makkha Health & Spa Bangkok Heritage Asoke","Amara Bangkok Hotel","Côte by Mauro Colagreco Capella Bangkok"],
     events:[
       {time:"早上",type:"早餐",title:"飯店早餐",desc:"最後一個完整的曼谷白天。",status:"planned",place:"Amara Bangkok Hotel"},
-      {time:"13:00",type:"按摩規劃",title:"Makkha Health & Spa",desc:"行程表規劃 13:00；尚未核對確認信，分店也待確認，請勿當作已完成預約。",status:"planned"},
-      {time:"午後",type:"自由散步",title:"留一點時間給曼谷",desc:"視按摩分店位置與交通安排，避免晚餐遲到。",status:"flexible"},
+      {time:"13:00–15:00",type:"按摩 · 待確認",title:"Makkha Health & Spa · Heritage Asoke",desc:"3 人，120 分鐘 Aroma Oil + Thai Herbal Ball Massage。Gmail 已收到預約詢問信，但店家尚未確認空位或寄出付款連結，暫不可視為訂位成功。",status:"planned",place:"Makkha Health & Spa Bangkok Heritage Asoke",mail:"makkha"},
+      {time:"15:00–17:15",type:"交通 / 休息",title:"回 Amara 休息、洗澡、換裝",desc:"按摩結束後直接返回飯店；為 Côte 換上 Smart Casual（男士長褲、包鞋）。交通時間視當日路況調整。",status:"planned",place:"Amara Bangkok Hotel"},
+      {time:"17:30 左右",type:"交通",title:"前往 Capella Bangkok",desc:"預留市區交通緩衝，目標 18:15 前到達，18:30 準時入席。",status:"planned",place:"Capella Bangkok"},
       {time:"18:30",type:"預約 Fine Dining",title:"Côte by Mauro Colagreco",desc:"Capella Bangkok，5 位，Carte Blanche 8 道式。Smart casual：男性長褲與包鞋，不可穿短褲或拖鞋。取消與更動須留意 24 小時規定。",status:"confirmed",place:"Côte by Mauro Colagreco Capella Bangkok",mail:"cote"}
     ]
   },
@@ -96,6 +97,7 @@ const bookings = [
   {type:"SPA",name:"Health Land Sathorn",detail:"12/31 14:00・2 人",date:"31 DEC / 14:00",mail:"massage"},
   {type:"DINNER",name:"建興海鮮 · Surawong",detail:"12/31 18:00・6 人",date:"31 DEC / 18:00",mail:"seafood"},
   {type:"PARTY",name:"White Party · AmaXon",detail:"12/31 NYE・記得先預登記",date:"31 DEC / NIGHT",mail:"whiteparty"},
+  {type:"SPA · 待確認",name:"Makkha · Heritage Asoke",detail:"01/02 13:00–15:00・3 人・尚待空位確認與付款連結",date:"02 JAN / 13:00",mail:"makkha",status:"planned"},
   {type:"FINE DINING",name:"Côte · Capella Bangkok",detail:"01/02 18:30・5 人",date:"02 JAN / 18:30",mail:"cote"}
 ];
 
@@ -114,7 +116,10 @@ function entryMarkup(entry) {
   return '<article class="timeline-entry"><div class="timeline-time">'+escapeHtml(entry.time)+'</div><div class="timeline-rail" aria-hidden="true"></div><div class="entry-card"><div><div class="entry-labels"><span class="category">'+escapeHtml(entry.type)+'</span><span class="state state-'+status+'">'+stateNames[status]+'</span></div><h4 class="entry-title">'+escapeHtml(entry.title)+'</h4><p class="entry-note">'+escapeHtml(entry.desc)+'</p></div>'+(map||email?'<div class="entry-actions">'+map+email+'</div>':"")+'</div></article>';
 }
 function bookingMarkup(booking) {
-  return '<a class="booking-card" href="'+mailLink(booking.mail)+'" target="_blank" rel="noopener noreferrer" aria-label="在 Gmail 開啟 '+escapeHtml(booking.name)+' 確認信"><span class="booking-type">'+escapeHtml(booking.type)+'</span><h3>'+escapeHtml(booking.name)+'</h3><p class="booking-desc">'+escapeHtml(booking.detail)+'</p><div class="booking-foot"><strong>'+escapeHtml(booking.date)+'</strong><span>OPEN EMAIL '+siteIconSvg("arrow","booking-arrow-svg")+'</span></div></a>';
+  const isPending=booking.status==="planned";
+  const mailKind=isPending?"預約詢問信（尚未確認）":"確認信";
+  const actionLabel=isPending?"OPEN INQUIRY":"OPEN EMAIL";
+  return '<a class="booking-card" href="'+mailLink(booking.mail)+'" target="_blank" rel="noopener noreferrer" aria-label="在 Gmail 開啟 '+escapeHtml(booking.name)+" "+mailKind+'"><span class="booking-type">'+escapeHtml(booking.type)+'</span><h3>'+escapeHtml(booking.name)+'</h3><p class="booking-desc">'+escapeHtml(booking.detail)+'</p><div class="booking-foot"><strong>'+escapeHtml(booking.date)+'</strong><span>'+actionLabel+" "+siteIconSvg("arrow","booking-arrow-svg")+'</span></div></a>';
 }
 function getDayIndex() {
   const day = new URLSearchParams(location.search).get("day");
