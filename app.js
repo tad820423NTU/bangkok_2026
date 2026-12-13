@@ -7,7 +7,7 @@ const mail = Object.freeze({
   flight:"19f3c2b374cbd6b9", hotel:"1a1832a4ae06e204", airport:"1a1833a9b70fd8e4",
   lennons:"1a130aaaca99f010", massage:"1a130c15c1ac6cfd",
   seafood:"1a18229e9797e6a2", whiteparty:"1a0f5b6fb9b552f0",
-  cote:"1a13ad7c557853e1", makkha:"1a26ff5a0b8b2fd5"
+  cote:"1a13ad7c557853e1", makkha:"1a26ff5a0b8b2fd5", beefjan1:"1a25127c073c623d"
 });
 
 /* Monochrome brand SVGs are immune to iOS emoji font substitution. */
@@ -57,13 +57,14 @@ const days = [
   },
   {
     date:"2027-01-01",tab:"01.01",weekday:"週五",name:"DAY 03",headline:"A new year, a slow morning.",subtitle:"2027 的第一天，走進曼谷有趣的街區。",symbol:"sun",
-    route:["Amara Bangkok Hotel","Song Wat Road Bangkok","Dusit Central Park Bangkok"],
+    route:["Amara Bangkok Hotel","Song Wat Road Bangkok","Dusit Central Park Bangkok","BEEF Silom Edge Bangkok"],
     events:[
       {time:"早上",type:"早餐",title:"飯店早餐 · 慢慢醒來",desc:"不用趕行程，把節奏留給自己。",status:"planned",place:"Amara Bangkok Hotel"},
       {time:"中午後",type:"街區散步",title:"Song Wat Road · 宋瓦路",desc:"老城區的咖啡店、設計小店、老建築，適合隨意走走。",status:"planned",place:"Song Wat Road Bangkok"},
       {time:"下午",type:"街區探索",title:"Dusit Central Park",desc:"市中心逛街、散步與補充能量。",status:"planned",place:"Dusit Central Park Bangkok"},
       {time:"晚餐",type:"隨興美食",title:"今晚吃什麼？",desc:"預留給現場想吃的店，沒有固定訂位。",status:"flexible"},
-      {time:"深夜",type:"Nightlife",title:"曼谷夜生活",desc:"夜店、酒吧或三溫暖依當晚狀況決定。",status:"flexible"}
+      {time:"夜間",type:"已購票 · Nightlife",title:"BEEF. BROTHERHOOD · Silom Edge",desc:"Nightify 已確認 1/1（週五）Fastpass 共 5 張。Silom Edge 9 樓；訂單不可退款或取消。實際入場時間請以票券／活動公告為準，私人 QR Code 僅在 Gmail 信件中查看。",status:"confirmed",place:"BEEF Silom Edge 9th Floor Bangkok",mail:"beefjan1"},
+      {time:"深夜 · 彈性",type:"Nightlife",title:"其他酒吧或三溫暖",desc:"如仍有體力再自由安排；不另外預約。",status:"flexible"}
     ]
   },
   {
@@ -97,6 +98,7 @@ const bookings = [
   {type:"SPA",name:"Health Land Sathorn",detail:"12/31 14:00・2 人",date:"31 DEC / 14:00",mail:"massage"},
   {type:"DINNER",name:"建興海鮮 · Surawong",detail:"12/31 18:00・6 人",date:"31 DEC / 18:00",mail:"seafood"},
   {type:"PARTY",name:"White Party · AmaXon",detail:"12/31 NYE・記得先預登記",date:"31 DEC / NIGHT",mail:"whiteparty"},
+  {type:"NIGHTLIFE · TICKET",name:"BEEF. BROTHERHOOD",detail:"01/01 夜間・5 張 Fastpass・已確認（不可退款）",date:"01 JAN / NIGHT",mail:"beefjan1"},
   {type:"SPA · 待確認",name:"Makkha · Heritage Asoke",detail:"01/02 13:00–15:00・3 人・尚待空位確認與付款連結",date:"02 JAN / 13:00",mail:"makkha",status:"planned"},
   {type:"FINE DINING",name:"Côte · Capella Bangkok",detail:"01/02 18:30・5 人",date:"02 JAN / 18:30",mail:"cote"}
 ];
