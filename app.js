@@ -7,7 +7,7 @@ const mail = Object.freeze({
   flight:"19f3c2b374cbd6b9", hotel:"1a1832a4ae06e204", airport:"1a1833a9b70fd8e4",
   lennons:"1a130aaaca99f010", massage:"1a130c15c1ac6cfd",
   seafood:"1a18229e9797e6a2", whiteparty:"1a0f5b6fb9b552f0",
-  cote:"1a13ad7c557853e1", makkha:"1a26ffcc9e24f18f", beefjan1:"1a25127c073c623d"
+  cote:"1a13ad7c557853e1", makkha:"1a26ffe4636c8d5a", beefjan1:"1a25127c073c623d"
 });
 
 /* Monochrome brand SVGs are immune to iOS emoji font substitution. */
@@ -36,22 +36,24 @@ const days = [
     events:[
       {time:"07:00",type:"交通",title:"出發去桃園機場",desc:"已確認台灣端機場接送，2 人。集合位置請查看私人通知，不在公開網站顯示。",status:"confirmed",mail:"airport"},
       {time:"09:25",type:"航班",title:"星宇 JX741｜桃園 → 曼谷",desc:"桃園 T2 起飛，12:35 抵達曼谷 BKK。抵達與出發時間均為各機場當地時間。",status:"confirmed",place:"Suvarnabhumi Airport Bangkok",mail:"flight"},
+      {time:"抵達後",type:"機場交通",title:"BKK → Amara Bangkok",desc:"計畫機場接送，尚未找到泰國端正式確認信；出發前確認車輛與集合資訊。",status:"planned",place:"Amara Bangkok Hotel"},
       {time:"15:00 起",type:"住宿",title:"Check-in · Amara Bangkok",desc:"行政雙人房，12/30–1/3 共 4 晚，含早餐。入住時間依飯店確認信。",status:"confirmed",place:"Amara Bangkok Hotel 180/1 Surawong",mail:"hotel"},
       {time:"下午",type:"城市散步",title:"Siam Discovery 領取 White Party 手環",desc:"12/30 11:00–18:00，4F Welcome Center（Virgin Active 對面）。需先完成 12/15 起開放的票券預登記。若抵達後來不及，可依票券規範改至會場領取。",status:"planned",place:"Siam Discovery Bangkok",mail:"whiteparty"},
       {time:"傍晚",type:"咖啡",title:"Bacha Coffee · Siam Paragon",desc:"依當天交通與領手環進度彈性前往。",status:"flexible",place:"Bacha Coffee Siam Paragon Bangkok"},
       {time:"晚餐",type:"美食",title:"Central Embassy 吃晚餐",desc:"以當晚想吃的料理決定，不預先鎖定餐廳。",status:"flexible",place:"Central Embassy Bangkok"},
-      {time:"20:00",type:"預約酒吧",title:"Lennon's · Rosewood Bangkok",desc:"已確認 4 位。Smart casual，建議包鞋，訂位逾 15 分鐘可能釋出。",status:"confirmed",place:"Lennon's Rosewood Bangkok",mail:"lennons"},
-      {time:"深夜",type:"Nightlife",title:"BEEF / DJ Station",desc:"看體力與當晚氣氛自由安排，不是固定預約。",status:"flexible",place:"DJ Station Bangkok"}
+      {time:"20:00",type:"預約酒吧",title:"Lennon's · Rosewood Bangkok",desc:"已確認 4 位。Smart casual，必須穿包鞋，訂位逾 15 分鐘可能釋出。",status:"confirmed",place:"Lennon's Rosewood Bangkok",mail:"lennons"},
+      {time:"深夜",type:"Nightlife",title:"Gay bar · 自由安排",desc:"看體力與當晚氣氛自由安排；BEEF 固定票券在 1/1。",status:"flexible"}
     ]
   },
   {
     date:"2026-12-31",tab:"12.31",weekday:"週四",name:"DAY 02",headline:"The last dance of 2026.",subtitle:"一場按摩、一頓海鮮，然後跳舞迎接新年。",symbol:"sparkle",
-    route:["Amara Bangkok Hotel","Health Land Sathorn Bangkok","Somboon Seafood Surawong Bangkok","Siam Paragon Bangkok"],
+    route:["Amara Bangkok Hotel","Rocket Coffeebar Sathorn Bangkok","Health Land Sathorn Bangkok","Somboon Seafood Surawong Bangkok","Amara Bangkok Hotel","Siam Paragon Bangkok"],
     events:[
       {time:"早上",type:"早餐",title:"飯店早餐",desc:"慢慢開始跨年這一天。",status:"planned",place:"Amara Bangkok Hotel"},
       {time:"中午",type:"咖啡 / 午餐",title:"Rocket Coffeebar",desc:"店址與當天營業資訊建議出發前再確認。",status:"planned",place:"Rocket Coffeebar Bangkok"},
       {time:"14:00",type:"預約按摩",title:"Health Land · Sathorn",desc:"已確認 2 人，泰式草藥熱敷按摩。預計安排約 2 小時。",status:"confirmed",place:"Health Land Sathorn Bangkok",mail:"massage"},
       {time:"18:00",type:"預約晚餐",title:"建興海鮮 · Surawong",desc:"已確認 6 人，Main Dining。餐廳提示訂位可保留約 15 分鐘，建議提前抵達。",status:"confirmed",place:"Somboon Seafood Surawong Branch Bangkok",mail:"seafood"},
+      {time:"晚餐後",type:"休息 / 更衣",title:"返回 Amara 整裝",desc:"預留跨年交通與排隊時間，建議 21:00 前抵達會場。",status:"planned",place:"Amara Bangkok Hotel"},
       {time:"夜間",type:"NEW YEAR'S EVE",title:"White Party · AmaXon",desc:"已找到 VIP NYE 票券。須先預登記並領取手環，票券標示最晚 22:00 入場，建議 21:00 前抵達。",status:"confirmed",place:"Paragon Hall Siam Paragon Bangkok",mail:"whiteparty"}
     ]
   },
@@ -61,21 +63,24 @@ const days = [
     events:[
       {time:"早上",type:"早餐",title:"飯店早餐 · 慢慢醒來",desc:"不用趕行程，把節奏留給自己。",status:"planned",place:"Amara Bangkok Hotel"},
       {time:"中午後",type:"街區散步",title:"Song Wat Road · 宋瓦路",desc:"老城區的咖啡店、設計小店、老建築，適合隨意走走。",status:"planned",place:"Song Wat Road Bangkok"},
-      {time:"下午",type:"街區探索",title:"Dusit Central Park",desc:"市中心逛街、散步與補充能量。",status:"planned",place:"Dusit Central Park Bangkok"},
+      {time:"下午",type:"街區探索",title:"Dusit Central Park",desc:"與 Song Wat 擇一或視體力續逛，不必兩處都去。",status:"flexible",place:"Dusit Central Park Bangkok"},
       {time:"晚餐",type:"隨興美食",title:"今晚吃什麼？",desc:"預留給現場想吃的店，沒有固定訂位。",status:"flexible"},
-      {time:"夜間",type:"已購票 · Nightlife",title:"BEEF. BROTHERHOOD · Silom Edge",desc:"Nightify 已確認 1/1（週五）Fastpass 共 5 張。Silom Edge 9 樓；訂單不可退款或取消。實際入場時間請以票券／活動公告為準，私人 QR Code 僅在 Gmail 信件中查看。",status:"confirmed",place:"BEEF Silom Edge 9th Floor Bangkok",mail:"beefjan1"},
+      {time:"傍晚 · 彈性",type:"自由活動",title:"三溫暖 / 按摩或休息",desc:"未預約，依體力及集合時間自由決定。",status:"flexible"},
+      {time:"21:00 起",type:"已購票 · Nightlife",title:"BEEF. BROTHERHOOD · Silom Edge",desc:"Nightify 已確認 1/1（週五）Fastpass 共 5 張。Silom Edge 9 樓；訂單不可退款或取消。21:00 為自訂集合安排，正式入場時間請以活動公告為準，私人 QR Code 僅在 Gmail 信件中查看。",status:"confirmed",place:"BEEF Silom Edge 9th Floor Bangkok",mail:"beefjan1"},
       {time:"深夜 · 彈性",type:"Nightlife",title:"其他酒吧或三溫暖",desc:"如仍有體力再自由安排；不另外預約。",status:"flexible"}
     ]
   },
   {
     date:"2027-01-02",tab:"01.02",weekday:"週六",name:"DAY 04",headline:"A little luxury.",subtitle:"讓午後療癒，讓夜晚有儀式感。",symbol:"diamond",
-    route:["Amara Bangkok Hotel","Makkha Health & Spa Bangkok Heritage Asoke","Amara Bangkok Hotel","Côte by Mauro Colagreco Capella Bangkok"],
+    route:["Amara Bangkok Hotel","Terminal 21 Asok Bangkok","Makkha Health & Spa Bangkok Heritage Asoke","Amara Bangkok Hotel","Côte by Mauro Colagreco Capella Bangkok","BKK Social Club Four Seasons Bangkok"],
     events:[
       {time:"早上",type:"早餐",title:"飯店早餐",desc:"最後一個完整的曼谷白天。",status:"planned",place:"Amara Bangkok Hotel"},
-      {time:"13:00–15:00",type:"按摩 · 已付款",title:"Makkha Health & Spa · Heritage Asoke",desc:"3 人，120 分鐘 Aroma Oil + Thai Herbal Ball Massage。THB 8,040 已付款成功（12/13 收據）；目前尚未收到店家另寄的最終確認信。請於 12:45 前抵達，無接送；付款不可退，改期請提前 24 小時告知。",status:"paid",place:"Makkha Health & Spa Bangkok Heritage Asoke",mail:"makkha"},
+      {time:"11:30 左右",type:"午餐",title:"Terminal 21 Asok",desc:"自由午餐，按摩分店就在商場對面；12:45 前抵達 Makkha。",status:"planned",place:"Terminal 21 Asok Bangkok"},
+      {time:"13:00–15:00",type:"預約按摩 · 已付款",title:"Makkha Health & Spa · Heritage Asoke",desc:"3 人，120 分鐘 Aroma Oil + Thai Herbal Ball Massage。店家已正式確認且收款，THB 8,040（平均 THB 2,680/人）。12:45 前抵達；無接送，不可取消退款，改期須提前 24 小時。",status:"confirmed",place:"Makkha Health & Spa Bangkok Heritage Asoke",mail:"makkha"},
       {time:"15:00–17:15",type:"交通 / 休息",title:"回 Amara 休息、洗澡、換裝",desc:"按摩結束後直接返回飯店；為 Côte 換上 Smart Casual（男士長褲、包鞋）。交通時間視當日路況調整。",status:"planned",place:"Amara Bangkok Hotel"},
       {time:"17:30 左右",type:"交通",title:"前往 Capella Bangkok",desc:"預留市區交通緩衝，目標 18:15 前到達，18:30 準時入席。",status:"planned",place:"Capella Bangkok"},
-      {time:"18:30",type:"預約 Fine Dining",title:"Côte by Mauro Colagreco",desc:"Capella Bangkok，5 位，Carte Blanche 8 道式。Smart casual：男性長褲與包鞋，不可穿短褲或拖鞋。取消與更動須留意 24 小時規定。",status:"confirmed",place:"Côte by Mauro Colagreco Capella Bangkok",mail:"cote"}
+      {time:"18:30",type:"預約 Fine Dining",title:"Côte by Mauro Colagreco",desc:"Capella Bangkok，5 位，Carte Blanche 8 道式。Smart casual：男性長褲與包鞋，不可穿短褲或拖鞋。取消與更動須留意 24 小時規定。8,000++/人，依確認信擔保金推算含稅服務費約 9,416 THB/人，不含酒水。",status:"confirmed",place:"Côte by Mauro Colagreco Capella Bangkok",mail:"cote"},
+      {time:"晚餐後",type:"Walk-in 酒吧",title:"BKK Social Club · Four Seasons",desc:"未訂位，視晚餐結束與座位情況前往。一般營業至午夜，Smart casual，不可泳裝或運動服；若太晚或客滿直接回飯店。",status:"flexible",place:"BKK Social Club Four Seasons Bangkok"}
     ]
   },
   {
@@ -83,9 +88,10 @@ const days = [
     route:["Amara Bangkok Hotel","Suvarnabhumi Airport Bangkok"],
     events:[
       {time:"早上",type:"早餐",title:"飯店早餐、整理行李",desc:"最後檢查護照、行李與隨身物品。",status:"planned",place:"Amara Bangkok Hotel"},
-      {time:"11:00 前後",type:"住宿",title:"Amara Bangkok 退房",desc:"行程表計畫約 11:00 離開；飯店確認的最晚退房時間為 12:00。",status:"planned",place:"Amara Bangkok Hotel",mail:"hotel"},
-      {time:"中午",type:"機場交通",title:"前往 Suvarnabhumi Airport",desc:"計畫使用機場捷運；請預留轉乘、安檢與出境時間。泰國端送機交通尚無確認信。",status:"planned",place:"Suvarnabhumi Airport Bangkok"},
-      {time:"13:45",type:"回程航班",title:"星宇 JX742｜曼谷 → 桃園",desc:"曼谷 BKK 起飛，18:25 抵達桃園 T2。",status:"confirmed",place:"Suvarnabhumi Airport Bangkok",mail:"flight"}
+      {time:"09:30 左右（建議）",type:"住宿",title:"Amara Bangkok 提早退房",desc:"原行程表 11:00 退房，但 13:45 國際航班不宜太晚出發；建議提早退房，目標 10:45 抵達 BKK。",status:"planned",place:"Amara Bangkok Hotel",mail:"hotel"},
+      {time:"上午",type:"機場交通",title:"前往 Suvarnabhumi Airport",desc:"機場捷運或接送車擇一，泰國端送機尚無確認信。預留轉乘、行李託運、出境及貴賓室時間。",status:"planned",place:"Suvarnabhumi Airport Bangkok"},
+      {time:"13:45",type:"回程航班",title:"星宇 JX742｜曼谷 → 桃園",desc:"曼谷 BKK 起飛，18:25 抵達桃園 T2。",status:"confirmed",place:"Suvarnabhumi Airport Bangkok",mail:"flight"},
+      {time:"18:30（台灣）",type:"回國接機 · 已付款",title:"TMGO 桃園 T2 接機",desc:"付款成功截圖已核對，待派車；Tesla Model Y。司機資訊最晚接送前 12 小時通知。預約時間距預定降落僅 5 分鐘，請確認航班追蹤與免費等候規定；不公開私人地址。",status:"paid",place:"Taoyuan International Airport Terminal 2"}
     ]
   }
 ];
@@ -99,7 +105,7 @@ const bookings = [
   {type:"DINNER",name:"建興海鮮 · Surawong",detail:"12/31 18:00・6 人",date:"31 DEC / 18:00",mail:"seafood"},
   {type:"PARTY",name:"White Party · AmaXon",detail:"12/31 NYE・記得先預登記",date:"31 DEC / NIGHT",mail:"whiteparty"},
   {type:"NIGHTLIFE · TICKET",name:"BEEF. BROTHERHOOD",detail:"01/01 夜間・5 張 Fastpass・已確認（不可退款）",date:"01 JAN / NIGHT",mail:"beefjan1"},
-  {type:"SPA · 已付款",name:"Makkha · Heritage Asoke",detail:"01/02 13:00–15:00・3 人・THB 8,040 已付・待店家最終確認",date:"02 JAN / 13:00",mail:"makkha",status:"paid"},
+  {type:"SPA · 已付款及確認",name:"Makkha · Heritage Asoke",detail:"01/02 13:00–15:00・3 人・THB 8,040 已付・正式確認",date:"02 JAN / 13:00",mail:"makkha"},
   {type:"FINE DINING",name:"Côte · Capella Bangkok",detail:"01/02 18:30・5 人",date:"02 JAN / 18:30",mail:"cote"}
 ];
 
