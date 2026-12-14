@@ -24,7 +24,7 @@
     "1a18229e9797e6a2": { title:"建興海鮮 · 訂位確認信", query:'"Somboon Seafood Surawong" after:2026/10/01'},
     "1a0f5b6fb9b552f0": { title:"White Party · 電子票券信", query:'"WHITE PARTY BANGKOK" "E-Ticket" after:2026/09/01'},
     "1a13ad7c557853e1": { title:"Côte · 餐廳確認信", query:'"Côte by Mauro Colagreco" after:2026/10/01'},
-    "1a26ffcc9e24f18f": { title:"Makkha Heritage Asoke · THB 8,040 已付款收據", query:'subject:"The payment you requested has been completed" "Makkha" after:2026/12/12'},
+    "1a26ffe4636c8d5a": { title:"Makkha Heritage Asoke · 正式訂位確認信", query:'"Makkha" "Booking Confirm" "Heritage Asoke" after:2026/12/12'},
     "1a25127c073c623d": { title:"BEEF. BROTHERHOOD · 1/1 Fastpass 確認信", query:'"Booking Confirmation with Nightify" "BEEF" after:2026/12/01'}
   });
   const ua = navigator.userAgent || "";
