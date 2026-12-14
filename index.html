@@ -18,6 +18,19 @@
   <link rel="stylesheet" href="styles.css?v=20261214-final" />
   <script src="app.js?v=20261214-final" defer></script>
   <script src="mail.js?v=20261214-final" defer></script>
+  <style>
+    .friends-section{padding-bottom:clamp(60px,8vw,104px)}
+    .friends-section .section-heading{margin-bottom:22px}
+    .friends-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .friend-link{display:flex;flex-direction:column;gap:10px;padding:25px 28px;background:var(--paper);border:1px solid var(--hair);border-top:3px solid var(--orange);transition:background .18s,border-color .18s}
+    .friend-link:hover{background:#ede7f8;border-color:#a794ce}
+    .friend-link .friend-kicker{font:800 11px Manrope,sans-serif;letter-spacing:.16em;color:#85604f}
+    .friend-link strong{font:800 clamp(22px,3vw,34px)/1.2 Manrope,"Noto Sans TC",sans-serif;letter-spacing:-.045em}
+    .friend-link p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+    .friend-link .friend-open{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;border-top:1px solid var(--hair);padding-top:14px;margin-top:auto}
+    .friend-shortcut{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:680px){.friends-grid{grid-template-columns:1fr;gap:10px}.friend-link{padding:20px}.friends-section .section-heading h2{font-size:clamp(35px,9vw,55px)}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#itinerary">跳至每日行程</a>
@@ -63,6 +76,14 @@
       </div>
     </section>
 
+    <section class="friends-section section-shell" id="friends" aria-labelledby="friends-title">
+      <div class="section-heading"><div><p class="section-eyebrow"><span class="eyebrow-mark"></span> MEET US IN BANGKOK / FRIENDS</p><h2 id="friends-title">朋友<em>行程.</em></h2></div><p class="section-note">共同預約・集合時間<br/>預算與地圖導航</p></div>
+      <div class="friends-grid">
+        <a class="friend-link" href="friends-a.html"><span class="friend-kicker">GROUP A / 04 BOOKINGS</span><strong>Friends A</strong><p>Lennon's · 建興海鮮 · BEEF · Côte</p><span class="friend-open">查看集合行程 <span aria-hidden="true">↗</span></span></a>
+        <a class="friend-link" href="friends-b.html"><span class="friend-kicker">GROUP B / 04 BOOKINGS</span><strong>Friends B</strong><p>建興海鮮 · BEEF · Makkha · Côte</p><span class="friend-open">查看集合行程 <span aria-hidden="true">↗</span></span></a>
+      </div>
+    </section>
+
     <section class="itinerary section-shell" id="itinerary" aria-labelledby="itinerary-title">
       <div class="section-heading">
         <div><p class="section-eyebrow"><span class="eyebrow-mark"></span> THE ITINERARY / 01—05</p><h2 id="itinerary-title">Day by <em>day.</em></h2></div>
@@ -86,7 +107,7 @@
       <div class="overview-subhead"><div><strong>FIVE DAYS. ONE STORY.</strong><span id="overviewCount">完整旅程一覽</span></div><a class="overview-detail-link" href="#itinerary">切換每日詳細行程 <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
       <nav class="overview-jumps" id="overviewJumps" aria-label="行程總表日期捷徑"></nav>
       <div id="overviewDays" class="overview-days"></div>
-      <p class="overview-footnote">朋友專屬集合資訊已另做獨立頁面，由主揪分享。<br/><span class="key-dot confirmed"></span> 已確認 <span class="key-dot paid"></span> 已付款 <span class="key-dot planned"></span> 規劃中 <span class="key-dot flexible"></span> 彈性安排。Google Maps 與訂位信捷徑會沿用每日行程的資料。</p>
+      <p class="overview-footnote">朋友專屬集合資訊：<a class="friend-shortcut" href="#friends">查看 Friends A / B</a>。<br/><span class="key-dot confirmed"></span> 已確認 <span class="key-dot paid"></span> 已付款 <span class="key-dot planned"></span> 規劃中 <span class="key-dot flexible"></span> 彈性安排。Google Maps 與訂位信捷徑會沿用每日行程的資料。</p>
     </section>
 
     <section class="bookings-section" id="reservations" aria-labelledby="booking-title">
